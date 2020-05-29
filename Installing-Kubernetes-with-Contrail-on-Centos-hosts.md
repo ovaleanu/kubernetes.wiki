@@ -79,6 +79,7 @@
 11. Label the worker nodes.
 
 `# kubectl label node n1k8c node-role.kubernetes.io/worker=`
+
 `# kubectl label node n2k8c node-role.kubernetes.io/worker=`
 
 `# kubectl get nodes --show-labels`
