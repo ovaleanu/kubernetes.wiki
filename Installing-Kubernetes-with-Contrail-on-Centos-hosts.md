@@ -10,7 +10,7 @@ Choose which container runtime you would like to use.
 
 Prepare the nodes and install Kubernetes components.
 
-Use any these [scripts](https://github.com/ovaleanujnpr/Kubernetes/tree/master/centos)
+Use any these [scripts](https://github.com/ovaleanujnpr/Kubernetes/tree/master/centos).
 
 ### On the master
 
