@@ -145,6 +145,7 @@ To pull a image from a private docker repo use:
 To check the status of images, containers
 
 `crictl images`
+
 `crictl ps`
 
 Check `crictl help` for more options.
