@@ -135,3 +135,16 @@ Once is finished all the pods should be up and running
 `kube-system   rabbitmq-md25d                      1/1     Running   0          18h`
 
 `kube-system   redis-zl6tc                         1/1     Running   0          18h`
+
+`crictl` is a tool that is installed during installation of the Kubernetes components. For clusters using containerd or cri-o container runtime, use `crictl` to pull images, check containers or pods status.
+
+To pull a image from a private docker repo use: 
+
+`crictl pull --creds JNPR-FieldUserXXX:XXXXXXXXXXX hub.juniper.net/contrail-nightly/contrail-status:master.latest`
+
+To check the status of images, containers
+
+`crictl images`
+`crictl ps`
+
+Check `crictl help` for more options.
