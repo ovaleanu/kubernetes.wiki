@@ -1,50 +1,30 @@
 ## Installing Kubernetes on Master and Worker nodes
 (Centos 7.8.2003 - 3.10.0-1127.8.2.el7.x86_64 kernel)
 
+Since Kubernetes 1.5 container runtimes are integrated through Container Runtime Interface, CRI. The CRI is a gRPC API which allows kubelet to interface with container runtime.
+Kubernetes can be deployed using a various container runtimes. I will refer here only to docker, containerd and cri-o.
+
+Choose which container runtime you would like to use. 
+
 ### On all nodes
 
-1. Prepare the nodes
+Prepare the nodes and install Kubernetes components.
 
-`# yum -y update`
-`# sudo setenforce 0`
-`# sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config`
-`# swapoff -a`
-`# sed -i '/ swap / s/^/#/' /etc/fstab`
-`# yum install -y epel-release yum-utils device-mapper-persistent-data lvm2 curl`
-
-2. Install Docker
-
-`# yum -y install docker`
-`# systemctl enable --now docker`
-
-3. Add Kubernetes repo
-
-`# cat << EOF >> /etc/yum.repos.d/kubernetes.repo`
-  `[kubernetes]`
-  `name=Kubernetes`
-  `baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64`
-  `enabled=1`
-  `gpgcheck=1`
-  `repo_gpgcheck=1`
-  `gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg`
-      `https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg`
-  `EOF`
-
-4. Install Kubernetes components
-
-`# yum -y update; yum -y install kubelet kubeadm kubectl`
-`# systemctl enable --now kubelet`
-
-5. Disable firewalld
-
-`# echo 1 > /proc/sys/net/bridge/bridge-nf-call-iptables`
-`# systemctl stop firewalld; systemctl disable firewalld`
+Use any these [scripts](https://github.com/ovaleanujnpr/Kubernetes/tree/master/centos)
 
 ### On the master
 
 6. Create K8s cluster
 
 `# kubeadm init`
+
+If you are using containerd or cri-o, you need to specify the container runtime endpoint.
+
+`# kubeadm init --cri-socket /run/containerd/containerd.sock`
+
+or
+
+`# kubeadm init --cri-socket /var/run/crio/crio.sock`
 
 7. Once "kubeadm init" completes, save the "join" command that will be printed on the shell
 
@@ -70,11 +50,11 @@
 
 `NAME    STATUS     ROLES    AGE   VERSION   INTERNAL-IP      EXTERNAL-IP   OS-IMAGE                KERNEL-VERSION               CONTAINER-RUNTIME`
 
-`m1k8c   NotReady   master   18h   v1.18.3   192.168.122.17   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   docker://1.13.1`
+`m1k8c   NotReady   master   18h   v1.18.3   192.168.122.17   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13`
 
-`n1k8c   NotReady      worker   18h   v1.18.3   192.168.122.20   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   docker://1.13.1`
+`n1k8c   NotReady      worker   18h   v1.18.3   192.168.122.20   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13`
 
-`n2k8c   NotReady      worker   18h   v1.18.3   192.168.122.70   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   docker://1.13.1`
+`n2k8c   NotReady      worker   18h   v1.18.3   192.168.122.70   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13`
 
 11. Label the worker nodes.
 
