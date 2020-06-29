@@ -16,15 +16,11 @@ Use any these [scripts](https://github.com/ovaleanujnpr/Kubernetes/tree/master/c
 
 6. Create K8s cluster
 
-```text
-# kubeadm init
-```
+`# kubeadm init`
 
 If you are using containerd or cri-o, you need to specify the container runtime endpoint.
 
-```text
-# kubeadm init --cri-socket /run/containerd/containerd.sock
-```
+`# kubeadm init --cri-socket /run/containerd/containerd.sock`
 
 or
 
@@ -36,9 +32,11 @@ or
 
 8. Run the following commands to setup the k8s cli
 
-`# mkdir -p $HOME/.kube`
-`# sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config`
-`# sudo chown $(id -u):$(id -g) $HOME/.kube/config`
+```text
+# mkdir -p $HOME/.kube
+# sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+# sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
 
 ### On the Workers
 
