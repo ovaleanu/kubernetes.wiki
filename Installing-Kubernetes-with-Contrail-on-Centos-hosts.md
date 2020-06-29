@@ -48,15 +48,13 @@ or
 
 10. Check if the nodes are joined
 
-`# kubectl get nodes -o wide`
-
-`NAME    STATUS     ROLES    AGE   VERSION   INTERNAL-IP      EXTERNAL-IP   OS-IMAGE                KERNEL-VERSION               CONTAINER-RUNTIME`
-
-`m1k8c   NotReady   master   18h   v1.18.3   192.168.122.17   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13`
-
-`n1k8c   NotReady      worker   18h   v1.18.3   192.168.122.20   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13`
-
-`n2k8c   NotReady      worker   18h   v1.18.3   192.168.122.70   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13`
+```text
+# kubectl get nodes -o wide
+NAME    STATUS     ROLES    AGE   VERSION   INTERNAL-IP      EXTERNAL-IP   OS-IMAGE                KERNEL-VERSION               CONTAINER-RUNTIME
+m1k8c   NotReady   master   18h   v1.18.3   192.168.122.17   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13
+n1k8c   NotReady      worker   18h   v1.18.3   192.168.122.20   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13
+n2k8c   NotReady      worker   18h   v1.18.3   192.168.122.70   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13
+```
 
 11. Label the worker nodes.
 
