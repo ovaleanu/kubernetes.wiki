@@ -108,6 +108,7 @@ kube-system   kube-proxy-r7vx5                    1/1     Running   0          1
 kube-system   kube-scheduler-m1k8c                1/1     Running   5          19h
 kube-system   rabbitmq-md25d                      1/1     Running   0          18h
 kube-system   redis-zl6tc                         1/1     Running   0          18h
+```
 
 `crictl` is a tool that is installed during installation of the Kubernetes components. For clusters using containerd or cri-o container runtime, use `crictl` to pull images, check containers or pods status.
 
