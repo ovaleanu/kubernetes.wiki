@@ -17,12 +17,14 @@ Use any these [scripts](https://github.com/ovaleanujnpr/Kubernetes/tree/master/c
 6. Create K8s cluster
 
 ```text
-# kubeadm init`
+# kubeadm init
 ```
 
 If you are using containerd or cri-o, you need to specify the container runtime endpoint.
 
-`# kubeadm init --cri-socket /run/containerd/containerd.sock`
+```text
+# kubeadm init --cri-socket /run/containerd/containerd.sock
+```
 
 or
 
