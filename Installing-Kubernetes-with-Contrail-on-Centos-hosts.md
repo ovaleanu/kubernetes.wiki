@@ -16,7 +16,9 @@ Use any these [scripts](https://github.com/ovaleanujnpr/Kubernetes/tree/master/c
 
 6. Create K8s cluster
 
-`# kubeadm init`
+```text
+# kubeadm init`
+```
 
 If you are using containerd or cri-o, you need to specify the container runtime endpoint.
 
