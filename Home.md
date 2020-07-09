@@ -1,1 +1,1 @@
-[Installing Kubernetes with Contrail hosts](https://github.com/ovaleanujnpr/Kubernetes/wiki/Installing-Kubernetes-with-Contrail)
+[Installing Kubernetes with Contrail](https://github.com/ovaleanujnpr/Kubernetes/wiki/Installing-Kubernetes-with-Contrail)
