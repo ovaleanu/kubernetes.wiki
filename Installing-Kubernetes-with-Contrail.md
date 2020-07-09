@@ -50,9 +50,9 @@ or
 ```text
 # kubectl get nodes -o wide
 NAME    STATUS     ROLES    AGE   VERSION   INTERNAL-IP      EXTERNAL-IP   OS-IMAGE                KERNEL-VERSION               CONTAINER-RUNTIME
-m1k8c   NotReady      master   18h   v1.18.3   192.168.122.17   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13
-n1k8c   NotReady      worker   18h   v1.18.3   192.168.122.20   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13
-n2k8c   NotReady      worker   18h   v1.18.3   192.168.122.70   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13
+m1k8c   NotReady      master   18h   v1.18.5   192.168.122.17   <none>        CentOS Linux 7 (Core)   3.10.0-1127.13.1.el7.x86_64   containerd://1.2.13
+n1k8c   NotReady      worker   18h   v1.18.5   192.168.122.20   <none>        CentOS Linux 7 (Core)   3.10.0-1127.13.1.el7.x86_64   containerd://1.2.13
+n2k8c   NotReady      worker   18h   v1.18.5   192.168.122.70   <none>        CentOS Linux 7 (Core)   3.10.0-1127.13.1.el7.x86_64   containerd://1.2.13
 ```
 
 On Ubuntu it will look like this
@@ -72,9 +72,9 @@ n2k8u   NotReady   <none>   2m49s   v1.18.5   192.168.122.32   <none>        Ubu
 # kubectl label node n2k8c node-role.kubernetes.io/worker=
 # kubectl get nodes --show-labels
 NAME    STATUS     ROLES    AGE   VERSION   LABELS
-m1k8c   NotReady   master   19h   v1.18.3   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=m1k8c,kubernetes.io/os=linux,node-role.kubernetes.io/master=
-n1k8c   Ready      worker   19h   v1.18.3   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=n1k8c,kubernetes.io/os=linux,node-role.kubernetes.io/worker=
-n2k8c   Ready      worker   19h   v1.18.3   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=n2k8c,kubernetes.io/os=linux,node-role.kubernetes.io/worker=
+m1k8c   NotReady   master   19h   v1.18.5   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=m1k8c,kubernetes.io/os=linux,node-role.kubernetes.io/master=
+n1k8c   Ready      worker   19h   v1.18.5   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=n1k8c,kubernetes.io/os=linux,node-role.kubernetes.io/worker=
+n2k8c   Ready      worker   19h   v1.18.5   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=n2k8c,kubernetes.io/os=linux,node-role.kubernetes.io/worker=
 ```
 
 12. Create secret for downloading Contrail docker images
