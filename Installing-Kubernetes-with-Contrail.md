@@ -1,5 +1,4 @@
 ## Installing Kubernetes on Master and Worker nodes
-(Centos 7.8.2003 - 3.10.0-1127.8.2.el7.x86_64 kernel)
 
 Since Kubernetes 1.5 container runtimes are integrated through Container Runtime Interface, CRI. The CRI is a gRPC API which allows kubelet to interface with container runtime.
 Kubernetes can be deployed using a various container runtimes. I will refer here only to docker, containerd and cri-o. Read a versus about them [here](https://computingforgeeks.com/docker-vs-cri-o-vs-containerd/).
