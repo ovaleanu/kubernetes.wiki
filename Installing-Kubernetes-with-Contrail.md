@@ -55,6 +55,16 @@ n1k8c   NotReady      worker   18h   v1.18.3   192.168.122.20   <none>        Ce
 n2k8c   NotReady      worker   18h   v1.18.3   192.168.122.70   <none>        CentOS Linux 7 (Core)   3.10.0-1127.8.2.el7.x86_64   containerd://1.2.13
 ```
 
+On Ubuntu it will look like this
+
+```text
+# kubectl get nodes -o wide
+NAME    STATUS     ROLES    AGE     VERSION   INTERNAL-IP      EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION       CONTAINER-RUNTIME
+m1k8u   NotReady   master   6m12s   v1.18.5   192.168.122.30   <none>        Ubuntu 18.04.4 LTS   4.15.0-109-generic   containerd://1.2.13
+n1k8u   NotReady   <none>   2m50s   v1.18.5   192.168.122.31   <none>        Ubuntu 18.04.4 LTS   4.15.0-109-generic   containerd://1.2.13
+n2k8u   NotReady   <none>   2m49s   v1.18.5   192.168.122.32   <none>        Ubuntu 18.04.4 LTS   4.15.0-109-generic   containerd://1.2.13
+```
+
 11. Label the worker nodes.
 
 ```text
