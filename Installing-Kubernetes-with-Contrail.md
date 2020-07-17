@@ -65,25 +65,20 @@ n1k8u   NotReady   <none>   2m50s   v1.18.5   192.168.122.31   <none>        Ubu
 n2k8u   NotReady   <none>   2m49s   v1.18.5   192.168.122.32   <none>        Ubuntu 18.04.4 LTS   4.15.0-109-generic   containerd://1.2.13
 ```
 
-11. Label the worker nodes.
+11. Taint the master
 
 ```text
-# kubectl label node n1k8c node-role.kubernetes.io/worker=
-# kubectl label node n2k8c node-role.kubernetes.io/worker=
-# kubectl get nodes --show-labels
-NAME    STATUS     ROLES    AGE   VERSION   LABELS
-m1k8c   NotReady   master   19h   v1.18.5   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=m1k8c,kubernetes.io/os=linux,node-role.kubernetes.io/master=
-n1k8c   Ready      worker   19h   v1.18.5   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=n1k8c,kubernetes.io/os=linux,node-role.kubernetes.io/worker=
-n2k8c   Ready      worker   19h   v1.18.5   beta.kubernetes.io/arch=amd64,beta.kubernetes.io/os=linux,kubernetes.io/arch=amd64,kubernetes.io/hostname=n2k8c,kubernetes.io/os=linux,node-role.kubernetes.io/worker=
+kubectl taint nodes --all node-role.kubernetes.io/master-
 ```
 
 12. Create secret for downloading Contrail docker images
 
 `# kubectl create secret docker-registry contrail-registry --docker-server=hub.juniper.net/contrail-nightly --docker-username=JNPR-FieldUserXXX --docker-password=XXXXXXXXXXX --docker-email=user@company.com -n kube-system`
 
-13. Install Contrail by applying the single yaml file
+13. Install Contrail by applying the single yaml file. Change %MASTER_IP% variable with master ip address before applying
 
-`# kubectl apply -f contrail_m1k8c.yaml`
+`# kubectl apply -f [contrail_single.yaml](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single.yaml)`
+
 
 14. Watch contrail pods being created
 
