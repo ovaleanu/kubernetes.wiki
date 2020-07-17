@@ -77,9 +77,7 @@ kubectl taint nodes --all node-role.kubernetes.io/master-
 
 13. Install Contrail by applying the single yaml file. Change %MASTER_IP% variable with master ip address before applying
 
-```
-# kubectl apply -f [contrail_single.yaml](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single.yaml)
-```
+`# kubectl apply -f [contrail_single.yaml](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single.yaml)`
 
 
 14. Watch contrail pods being created
