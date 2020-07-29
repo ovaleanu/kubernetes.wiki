@@ -65,22 +65,16 @@ n1k8u   NotReady   <none>   2m50s   v1.18.5   192.168.122.31   <none>        Ubu
 n2k8u   NotReady   <none>   2m49s   v1.18.5   192.168.122.32   <none>        Ubuntu 18.04.4 LTS   4.15.0-109-generic   containerd://1.2.13
 ```
 
-11. Taint the master
-
-```text
-kubectl taint nodes --all node-role.kubernetes.io/master-
-```
-
-12. Create secret for downloading Contrail docker images
+11. Create secret for downloading Contrail docker images
 
 `# kubectl create secret docker-registry contrail-registry --docker-server=hub.juniper.net/contrail-nightly --docker-username=JNPR-FieldUserXXX --docker-password=XXXXXXXXXXX --docker-email=user@company.com -n kube-system`
 
-13. Install Contrail by applying the single yaml file. Change %MASTER_IP% variable with master ip address before applying
+12. Install Contrail by applying the single yaml file. Change %MASTER_IP% variable with master ip address before applying
 
 `# kubectl apply -f [contrail_single.yaml](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single.yaml)`
 
 
-14. Watch contrail pods being created
+13. Watch contrail pods being created
 
 `# watch -n5 kubectl get pods -A`
 
@@ -114,15 +108,21 @@ kube-system   rabbitmq-md25d                      1/1     Running   0          1
 kube-system   redis-zl6tc                         1/1     Running   0          18h
 ```
 
+14. Taint master to make no schedulable
+
+```
+# kubectl taint nodes m1k8u key=value:NoSchedule
+```
+
 `crictl` is a tool that is installed during installation of the Kubernetes components. For clusters using containerd or cri-o container runtime, use `crictl` to pull images, check containers or pods status.
 
 To pull a image from a private docker repo use: 
 
-`crictl pull --creds JNPR-FieldUserXXX:XXXXXXXXXXX hub.juniper.net/contrail-nightly/contrail-status:master.latest`
+`# crictl pull --creds JNPR-FieldUserXXX:XXXXXXXXXXX hub.juniper.net/contrail-nightly/contrail-status:master.latest`
 
 To check the status of images, containers
 
-`crictl images`
+`# crictl images`
 
 `crictl ps`
 
