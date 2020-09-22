@@ -3,6 +3,10 @@
 Since Kubernetes 1.5 container runtimes are integrated through Container Runtime Interface, CRI. The CRI is a gRPC API which allows kubelet to interface with container runtime.
 Kubernetes can be deployed using a various container runtimes. I will refer here only to docker, containerd and cri-o. Read a versus about them [here](https://computingforgeeks.com/docker-vs-cri-o-vs-containerd/).
 
+For a HA deployment, you will need a LB for K8s API. A HA Proxy node can be configured easily.
+
+This is an example of a haproxy config.
+
 Choose which container runtime you would like to use. 
 
 ### On all nodes
@@ -11,11 +15,13 @@ Prepare the nodes and install Kubernetes components.
 
 Use any these [scripts](https://github.com/ovaleanujnpr/kubernetes/tree/master/centos) for Centos or these [scripts](https://github.com/ovaleanujnpr/kubernetes/tree/master/ubuntu) for Ubuntu.
 
-### On the master
+### On the first master
 
 6. Create K8s cluster
 
-`# kubeadm init`
+`# kubeadm init --control-plane-endpoint "LOAD_BALANCER_DNS:LOAD_BALANCER_PORT" --upload-certs`
+
+In my case `LOAD_BALANCER_DNS:LOAD_BALANCER_PORT` is `172.16.125.120:6443`
 
 If you are using containerd or cri-o, you need to specify the container runtime endpoint.
 
