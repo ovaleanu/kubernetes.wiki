@@ -105,7 +105,7 @@ $ kubectl taint nodes --all node-role.kubernetes.io/master-
 Create secret for downloading Contrail docker images
 
 ```
-$ kubectl create secret docker-registry contrail-registry --docker-server=hub.juniper.net/contrail-nightly --docker-username=JNPR-FieldUserXXX --docker-password=XXXXXXXXXXX --docker-email=user@company.com -n kube-system
+$ kubectl create secret docker-registry contrail-registry --docker-server=hub.juniper.net/contrail --docker-username=JNPR-FieldUserXXX --docker-password=XXXXXXXXXXX --docker-email=user@company.com -n kube-system
 ```
 
 Install Contrail by applying the single yaml file. There is an example [here](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single.yaml). Before applying the yaml file change %MASTER_IP% variable with masters IP addresses separated by comma (eg. 172.16.125.115,172.16.125.116,172.16.125.117) and %K8S_API_IP% with K8s API you used for `kubeadm init`.
