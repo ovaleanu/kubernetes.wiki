@@ -64,6 +64,8 @@ $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
 $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 
+### On the additional master nodes
+
 Join the other two masters node running this command as root:
 ```
 # kubeadm join 172.16.125.120:6443 --token 6uxu5v.48n4vc7phxb8mkcr \
