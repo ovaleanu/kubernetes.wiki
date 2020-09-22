@@ -128,63 +128,62 @@ Once is finished all the pods should be up and running.
 _Note: This is an example of the cluster running without optional analytics components._
 
 ```
-$ kubectl get pods -n kube-system
-NAMESPACE     NAME                                READY   STATUS    RESTARTS   AGE
-NAME                                  READY   STATUS    RESTARTS   AGE
-config-zookeeper-4klts                1/1     Running   0          18h
-config-zookeeper-cs2fk                1/1     Running   0          18h
-config-zookeeper-wgrtb                1/1     Running   0          18h
-contrail-agent-ch8kv                  3/3     Running   2          18h
-contrail-agent-kh9cf                  3/3     Running   1          18h
-contrail-agent-kqtmz                  3/3     Running   0          18h
-contrail-agent-m6nrz                  3/3     Running   1          18h
-contrail-agent-qgzxt                  3/3     Running   3          18h
-contrail-analytics-6666s              4/4     Running   1          18h
-contrail-analytics-jrl5x              4/4     Running   4          18h
-contrail-analytics-x756g              4/4     Running   4          18h
-contrail-configdb-2h7kd               3/3     Running   4          18h
-contrail-configdb-d57tb               3/3     Running   4          18h
-contrail-configdb-zpmsq               3/3     Running   4          18h
-contrail-controller-config-c2226      6/6     Running   9          18h
-contrail-controller-config-pbbmz      6/6     Running   5          18h
-contrail-controller-config-zqkm6      6/6     Running   4          18h
-contrail-controller-control-2kz4c     5/5     Running   2          18h
-contrail-controller-control-k522d     5/5     Running   0          18h
-contrail-controller-control-nr54m     5/5     Running   2          18h
-contrail-controller-webui-5vxl7       2/2     Running   0          18h
-contrail-controller-webui-mzpdv       2/2     Running   1          18h
-contrail-controller-webui-p8rc2       2/2     Running   1          18h
-contrail-kube-manager-88c4f           1/1     Running   0          18h
-contrail-kube-manager-fsz2z           1/1     Running   0          18h
-contrail-kube-manager-qc27b           1/1     Running   0          18h
-coredns-684f7f6cb4-4mmgc              1/1     Running   0          39m
-coredns-684f7f6cb4-dvpjk              1/1     Running   0          53m
-coredns-684f7f6cb4-m6sj7              1/1     Running   0          30m
-coredns-684f7f6cb4-nfkfh              1/1     Running   0          30m
-coredns-684f7f6cb4-tk48d              1/1     Running   0          32m
-etcd-k8s-master1                      1/1     Running   0          40m
-etcd-k8s-master2                      1/1     Running   0          41m
-etcd-k8s-master3                      1/1     Running   0          38m
-kube-apiserver-k8s-master1            1/1     Running   0          40m
-kube-apiserver-k8s-master2            1/1     Running   0          41m
-kube-apiserver-k8s-master3            1/1     Running   0          38m
-kube-controller-manager-k8s-master1   1/1     Running   0          40m
-kube-controller-manager-k8s-master2   1/1     Running   0          41m
-kube-controller-manager-k8s-master3   1/1     Running   0          38m
-kube-proxy-975tn                      1/1     Running   0          54m
-kube-proxy-9qzc9                      1/1     Running   0          54m
-kube-proxy-fgwqt                      1/1     Running   0          55m
-kube-proxy-n6nnq                      1/1     Running   0          55m
-kube-proxy-wf289                      1/1     Running   0          54m
-kube-scheduler-k8s-master1            1/1     Running   0          40m
-kube-scheduler-k8s-master2            1/1     Running   0          41m
-kube-scheduler-k8s-master3            1/1     Running   0          36m
-rabbitmq-82lmk                        1/1     Running   0          18h
-rabbitmq-b2lz8                        1/1     Running   0          18h
-rabbitmq-f2nfc                        1/1     Running   0          18h
-redis-42tkr                           1/1     Running   0          18h
-redis-bj76v                           1/1     Running   0          18h
-redis-ctzhg                           1/1     Running   0          18h
+$ kubectl get pods -n kube-system -o wide
+NAME                                  READY   STATUS    RESTARTS   AGE   IP               NODE          NOMINATED NODE   READINESS GATES
+config-zookeeper-4klts                1/1     Running   0          18h   172.16.125.117   k8s-master3   <none>           <none>
+config-zookeeper-cs2fk                1/1     Running   0          18h   172.16.125.116   k8s-master2   <none>           <none>
+config-zookeeper-wgrtb                1/1     Running   0          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-agent-ch8kv                  3/3     Running   2          18h   172.16.125.118   k8s-node1     <none>           <none>
+contrail-agent-kh9cf                  3/3     Running   1          18h   172.16.125.117   k8s-master3   <none>           <none>
+contrail-agent-kqtmz                  3/3     Running   0          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-agent-m6nrz                  3/3     Running   1          18h   172.16.125.116   k8s-master2   <none>           <none>
+contrail-agent-qgzxt                  3/3     Running   3          18h   172.16.125.119   k8s-node2     <none>           <none>
+contrail-analytics-6666s              4/4     Running   1          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-analytics-jrl5x              4/4     Running   4          18h   172.16.125.117   k8s-master3   <none>           <none>
+contrail-analytics-x756g              4/4     Running   4          18h   172.16.125.116   k8s-master2   <none>           <none>
+contrail-configdb-2h7kd               3/3     Running   4          18h   172.16.125.116   k8s-master2   <none>           <none>
+contrail-configdb-d57tb               3/3     Running   4          18h   172.16.125.117   k8s-master3   <none>           <none>
+contrail-configdb-zpmsq               3/3     Running   4          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-controller-config-c2226      6/6     Running   9          18h   172.16.125.116   k8s-master2   <none>           <none>
+contrail-controller-config-pbbmz      6/6     Running   5          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-controller-config-zqkm6      6/6     Running   4          18h   172.16.125.117   k8s-master3   <none>           <none>
+contrail-controller-control-2kz4c     5/5     Running   2          18h   172.16.125.116   k8s-master2   <none>           <none>
+contrail-controller-control-k522d     5/5     Running   0          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-controller-control-nr54m     5/5     Running   2          18h   172.16.125.117   k8s-master3   <none>           <none>
+contrail-controller-webui-5vxl7       2/2     Running   0          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-controller-webui-mzpdv       2/2     Running   1          18h   172.16.125.116   k8s-master2   <none>           <none>
+contrail-controller-webui-p8rc2       2/2     Running   1          18h   172.16.125.117   k8s-master3   <none>           <none>
+contrail-kube-manager-88c4f           1/1     Running   0          18h   172.16.125.115   k8s-master1   <none>           <none>
+contrail-kube-manager-fsz2z           1/1     Running   0          18h   172.16.125.116   k8s-master2   <none>           <none>
+contrail-kube-manager-qc27b           1/1     Running   0          18h   172.16.125.117   k8s-master3   <none>           <none>
+coredns-684f7f6cb4-4mmgc              1/1     Running   0          59m   10.47.255.251    k8s-master2   <none>           <none>
+coredns-684f7f6cb4-dvpjk              1/1     Running   0          73m   10.47.255.252    k8s-master1   <none>           <none>
+coredns-684f7f6cb4-m6sj7              1/1     Running   0          49m   10.47.255.249    k8s-node1     <none>           <none>
+coredns-684f7f6cb4-nfkfh              1/1     Running   0          49m   10.47.255.248    k8s-node1     <none>           <none>
+coredns-684f7f6cb4-tk48d              1/1     Running   0          52m   10.47.255.250    k8s-master3   <none>           <none>
+etcd-k8s-master1                      1/1     Running   0          60m   172.16.125.115   k8s-master1   <none>           <none>
+etcd-k8s-master2                      1/1     Running   0          61m   172.16.125.116   k8s-master2   <none>           <none>
+etcd-k8s-master3                      1/1     Running   0          58m   172.16.125.117   k8s-master3   <none>           <none>
+kube-apiserver-k8s-master1            1/1     Running   0          60m   172.16.125.115   k8s-master1   <none>           <none>
+kube-apiserver-k8s-master2            1/1     Running   0          61m   172.16.125.116   k8s-master2   <none>           <none>
+kube-apiserver-k8s-master3            1/1     Running   0          58m   172.16.125.117   k8s-master3   <none>           <none>
+kube-controller-manager-k8s-master1   1/1     Running   0          60m   172.16.125.115   k8s-master1   <none>           <none>
+kube-controller-manager-k8s-master2   1/1     Running   0          61m   172.16.125.116   k8s-master2   <none>           <none>
+kube-controller-manager-k8s-master3   1/1     Running   0          58m   172.16.125.117   k8s-master3   <none>           <none>
+kube-proxy-975tn                      1/1     Running   0          74m   172.16.125.119   k8s-node2     <none>           <none>
+kube-proxy-9qzc9                      1/1     Running   0          74m   172.16.125.118   k8s-node1     <none>           <none>
+kube-proxy-fgwqt                      1/1     Running   0          75m   172.16.125.115   k8s-master1   <none>           <none>
+kube-proxy-n6nnq                      1/1     Running   0          75m   172.16.125.116   k8s-master2   <none>           <none>
+kube-proxy-wf289                      1/1     Running   0          74m   172.16.125.117   k8s-master3   <none>           <none>
+kube-scheduler-k8s-master1            1/1     Running   0          60m   172.16.125.115   k8s-master1   <none>           <none>
+kube-scheduler-k8s-master2            1/1     Running   0          61m   172.16.125.116   k8s-master2   <none>           <none>
+kube-scheduler-k8s-master3            1/1     Running   0          56m   172.16.125.117   k8s-master3   <none>           <none>
+rabbitmq-82lmk                        1/1     Running   0          18h   172.16.125.116   k8s-master2   <none>           <none>
+rabbitmq-b2lz8                        1/1     Running   0          18h   172.16.125.115   k8s-master1   <none>           <none>
+rabbitmq-f2nfc                        1/1     Running   0          18h   172.16.125.117   k8s-master3   <none>           <none>
+redis-42tkr                           1/1     Running   0          18h   172.16.125.115   k8s-master1   <none>           <none>
+redis-bj76v                           1/1     Running   0          18h   172.16.125.116   k8s-master2   <none>           <none>
+redis-ctzhg                           1/1     Running   0          18h   172.16.125.117   k8s-master3   <none>           <none>
 ```
 
 If you need to add PV using local-storage, follow the installation guide [here](https://github.com/ovaleanujnpr/kubernetes/blob/master/docs/add_local_pv_k8s.md)
