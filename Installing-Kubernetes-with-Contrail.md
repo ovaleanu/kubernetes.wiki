@@ -108,13 +108,14 @@ Create secret for downloading Contrail docker images
 $ kubectl create secret docker-registry contrail-registry --docker-server=hub.juniper.net/contrail-nightly --docker-username=JNPR-FieldUserXXX --docker-password=XXXXXXXXXXX --docker-email=user@company.com -n kube-system
 ```
 
-Install Contrail by applying the single yaml file. Change %MASTER_IP% variable with master ip address before applying
+Install Contrail by applying the single yaml file. There is an example [here](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single.yaml). Before applying the yaml file change %MASTER_IP% variable with masters IP addresses separated by comma (eg. 172.16.125.115,172.16.125.116,172.16.125.117) and %K8S_API_IP% with K8s API you used for `kubeadm init`.
 ```
-$ kubectl apply -f [contrail_single.yaml](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single.yaml)
+$ kubectl apply -f contrail_single.yaml
 ```
-You can install Contrail also without optional analytics components. In this case you will use the following yaml file
+You can install Contrail also without optional analytics components. There is an example [here](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single_wo_analytics.yaml)
+
 ```
-kubectl apply -f [contrail_single_wo_analytics.yaml](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single_wo_analytics.yaml)
+$ kubectl apply -f contrail_single_wo_analytics.yaml
 ```
 
 Watch contrail pods being created. 
