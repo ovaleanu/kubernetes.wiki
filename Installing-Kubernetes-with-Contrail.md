@@ -186,9 +186,6 @@ redis-bj76v                           1/1     Running   0          18h   172.16.
 redis-ctzhg                           1/1     Running   0          18h   172.16.125.117   k8s-master3   <none>           <none>
 ```
 
-If you need to add PV using local-storage, follow the installation guide [here](https://github.com/ovaleanujnpr/kubernetes/blob/master/docs/add_local_pv_k8s.md)
-
-
 
 `crictl` is a tool that is installed during installation of the Kubernetes components. For clusters using containerd or cri-o container runtime, use `crictl` to pull images, check containers or pods status.
 
@@ -203,3 +200,7 @@ To check the status of images, containers
 `crictl ps`
 
 Check `crictl help` for more options.
+
+You can try the Contrail Kubernetes use cases [here](https://github.com/ovaleanujnpr/kubernetes/blob/master/docs/k8s_lab.md) like Load Balancing, Namespace and Custom Isolation, Pod Multi-Interface.
+
+If you need to add PV using local-storage, follow the installation guide [here](https://github.com/ovaleanujnpr/kubernetes/blob/master/docs/add_local_pv_k8s.md)
