@@ -96,12 +96,6 @@ k8s-node1     NotReady    <none>   18h   v1.18.9   172.16.125.118   <none>      
 k8s-node2     NotReady    <none>   18h   v1.18.9   172.16.125.119   <none>        Ubuntu 18.04.5 LTS   4.15.0-112-generic   docker://18.9.9
 ```
 
-Remove the taints on the master nodes, so you can schedule pods on them.
-
-```
-$ kubectl taint nodes --all node-role.kubernetes.io/master-
-```
-
 Create secret for downloading Contrail docker images
 
 ```
