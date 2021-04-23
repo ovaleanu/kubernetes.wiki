@@ -101,6 +101,8 @@ You can install Contrail also without optional analytics components. There is an
 $ kubectl apply -f contrail_single_wo_analytics.yaml
 ```
 
+If you are using cri-o container runtime use this [yaml file](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single_wo_analytics_crio.yaml). For containerd container runtime is this [yaml file](https://github.com/ovaleanujnpr/kubernetes/blob/master/single_yaml/contrail_single_wo_analytics_containerd.yaml).
+
 Watch contrail pods being created. 
 
 ```
