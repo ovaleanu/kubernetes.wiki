@@ -25,17 +25,6 @@ Create K8s cluster
 
 In my case `LOAD_BALANCER_DNS:LOAD_BALANCER_PORT` is `172.16.125.120:6443`. This is the IP of the HA proxy node.
 
-If you are using containerd or cri-o, you need to specify the container runtime endpoint.
-
-```
-# kubeadm init --control-plane-endpoint "LOAD_BALANCER_DNS:LOAD_BALANCER_PORT" --upload-certs --cri-socket /run/containerd/containerd.sock
-```
-
-or
-
-```
-# kubeadm init --control-plane-endpoint "LOAD_BALANCER_DNS:LOAD_BALANCER_PORT" --upload-certs --cri-socket /var/run/crio/crio.sock
-```
 
 Once "kubeadm init" completes, save the "join" command that will be printed on the shell
 
